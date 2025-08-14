@@ -1,0 +1,40 @@
+@redactionlogger_HostAddress = http://localhost:5080
+
+
+# Create User
+POST {{redactionlogger_HostAddress}}/users
+Content-Type: application/json
+
+{
+	"name": "John Doe",
+	"email": "john@example.com"
+}
+
+###
+
+# Get All Users
+GET {{redactionlogger_HostAddress}}/users
+Accept: application/json
+
+###
+
+# Get User by Id
+GET {{redactionlogger_HostAddress}}/users/1
+Accept: application/json
+
+###
+
+# Update User
+PUT {{redactionlogger_HostAddress}}/users/1
+Content-Type: application/json
+
+{
+	"name": "Jane Doe",
+	"email": "jane@example.com"
+}
+
+###
+
+# Delete User
+DELETE {{redactionlogger_HostAddress}}/users/1
+###
