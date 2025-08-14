@@ -12,7 +12,7 @@ builder.Services.Configure<LoggingRedactionSettings>(
 );
 // Add OpenTelemetry logging with console exporter
 builder.Logging.ClearProviders();
-builder.Logging.AddConsole(); // Enable built-in console logger
+
 builder.Logging.AddOpenTelemetry(options =>
 {
     options.SetResourceBuilder(ResourceBuilder.CreateDefault().AddService("RedactionLoggerService"));
@@ -59,6 +59,14 @@ app.MapPost("/users", (User user, ILoggerFactory loggerFactory) => {
 app.MapGet("/users", (ILoggerFactory loggerFactory) => {
     var logger = loggerFactory.CreateLogger("UserEndpoints");
     logger.LogInformation("Fetching all users. Count: {Count}", users.Count);
+    var user = new
+    {
+        Id = 123,
+        Name = "Alice",
+        Email = "alice@example.com",
+        Password = "my-secret-pass"
+    };
+    logger.LogInformation("Processing user {@User}", user);
     logger.LogInformation("Processing order {Order}",
     new {
         Id = 123,
